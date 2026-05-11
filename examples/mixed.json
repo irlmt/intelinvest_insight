@@ -1,0 +1,49 @@
+{
+  "portfolioName": "Смешанный портфель",
+  "trades": [
+    {
+      "operation": "BUY",
+      "ticker": "SBER",
+      "shareAlias": [{"ticker": "SBER", "isin": "RU0009029540", "exchange": "MOEX"}],
+      "price": 270.0,
+      "quantity": 50,
+      "moneyAmount": null,
+      "nkd": null,
+      "perOne": false,
+      "date": "2024-01-05"
+    },
+    {
+      "operation": "BUY",
+      "ticker": "OFZ26238",
+      "shareAlias": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX"}],
+      "price": 680.5,
+      "quantity": 8,
+      "moneyAmount": null,
+      "nkd": 12.3,
+      "perOne": true,
+      "date": "2024-01-20"
+    },
+    {
+      "operation": "SELL",
+      "ticker": "SBER",
+      "shareAlias": [{"ticker": "SBER", "isin": "RU0009029540", "exchange": "MOEX"}],
+      "price": 295.0,
+      "quantity": 20,
+      "moneyAmount": null,
+      "nkd": null,
+      "perOne": false,
+      "date": "2024-03-10"
+    },
+    {
+      "operation": "CALCULATION",
+      "ticker": "OFZ26238",
+      "shareAlias": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX"}],
+      "price": null,
+      "quantity": 8,
+      "moneyAmount": 98.4,
+      "nkd": 12.3,
+      "perOne": true,
+      "date": "2024-04-15"
+    }
+  ]
+}

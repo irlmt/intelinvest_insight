@@ -1,0 +1,38 @@
+{
+  "portfolioName": "Консервативный портфель",
+  "trades": [
+    {
+      "operation": "BUY",
+      "ticker": "OFZ26238",
+      "shareAlias": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX"}],
+      "price": 680.5,
+      "quantity": 10,
+      "moneyAmount": null,
+      "nkd": 12.3,
+      "perOne": true,
+      "date": "2024-01-15"
+    },
+    {
+      "operation": "BUY",
+      "ticker": "OFZ26224",
+      "shareAlias": [{"ticker": "OFZ26224", "isin": "RU000A0ZYAQ7", "exchange": "MOEX"}],
+      "price": 720.0,
+      "quantity": 5,
+      "moneyAmount": null,
+      "nkd": 18.5,
+      "perOne": true,
+      "date": "2024-02-10"
+    },
+    {
+      "operation": "CALCULATION",
+      "ticker": "OFZ26238",
+      "shareAlias": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX"}],
+      "price": null,
+      "quantity": 10,
+      "moneyAmount": 123.0,
+      "nkd": 12.3,
+      "perOne": true,
+      "date": "2024-04-15"
+    }
+  ]
+}

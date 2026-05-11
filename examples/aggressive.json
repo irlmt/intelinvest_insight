@@ -1,0 +1,71 @@
+{
+  "portfolioName": "Агрессивный портфель",
+  "trades": [
+    {
+      "operation": "BUY",
+      "ticker": "SBER",
+      "shareAlias": [{"ticker": "SBER", "isin": "RU0009029540", "exchange": "MOEX"}],
+      "price": 280.0,
+      "quantity": 100,
+      "moneyAmount": null,
+      "nkd": null,
+      "perOne": false,
+      "date": "2024-01-10"
+    },
+    {
+      "operation": "SELL",
+      "ticker": "SBER",
+      "shareAlias": [{"ticker": "SBER", "isin": "RU0009029540", "exchange": "MOEX"}],
+      "price": 310.0,
+      "quantity": 100,
+      "moneyAmount": null,
+      "nkd": null,
+      "perOne": false,
+      "date": "2024-02-20"
+    },
+    {
+      "operation": "BUY",
+      "ticker": "LKOH",
+      "shareAlias": [{"ticker": "LKOH", "isin": "RU0009024216", "exchange": "MOEX"}],
+      "price": 7100.0,
+      "quantity": 10,
+      "moneyAmount": null,
+      "nkd": null,
+      "perOne": false,
+      "date": "2024-02-25"
+    },
+    {
+      "operation": "SELL",
+      "ticker": "LKOH",
+      "shareAlias": [{"ticker": "LKOH", "isin": "RU0009024216", "exchange": "MOEX"}],
+      "price": 6800.0,
+      "quantity": 10,
+      "moneyAmount": null,
+      "nkd": null,
+      "perOne": false,
+      "date": "2024-03-15"
+    },
+    {
+      "operation": "BUY",
+      "ticker": "YNDX",
+      "shareAlias": [{"ticker": "YNDX", "isin": "RU0009033620", "exchange": "MOEX"}],
+      "price": 3200.0,
+      "quantity": 20,
+      "moneyAmount": null,
+      "nkd": null,
+      "perOne": false,
+      "date": "2024-03-20"
+    },
+    {
+      "operation": "CALCULATION",
+      "ticker": "SBER",
+      "shareAlias": [{"ticker": "SBER", "isin": "RU0009029540", "exchange": "MOEX"}],
+      "price": null,
+      "quantity": 100,
+      "moneyAmount": 625.0,
+      "nkd": null,
+      "perOne": false,
+      "date": "2024-05-10"
+    }
+  ]
+}
