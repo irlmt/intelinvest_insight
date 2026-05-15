@@ -1,38 +1,63 @@
 {
   "portfolioName": "Консервативный портфель",
-  "trades": [
+  "reportValid": true,
+  "generalError": null,
+  "transactions": [
     {
       "operation": "BUY",
-      "ticker": "OFZ26238",
-      "shareAlias": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX"}],
+      "shareAliases": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX", "preferredType": "BOND"}],
       "price": 680.5,
       "quantity": 10,
+      "sum": 6805.0,
       "moneyAmount": null,
       "nkd": 12.3,
+      "facevalue": 1000.0,
+      "fee": 0.0,
+      "currency": "RUB",
       "perOne": true,
       "date": "2024-01-15"
     },
     {
       "operation": "BUY",
-      "ticker": "OFZ26224",
-      "shareAlias": [{"ticker": "OFZ26224", "isin": "RU000A0ZYAQ7", "exchange": "MOEX"}],
+      "shareAliases": [{"ticker": "OFZ26224", "isin": "RU000A0ZYAQ7", "exchange": "MOEX", "preferredType": "BOND"}],
       "price": 720.0,
       "quantity": 5,
+      "sum": 3600.0,
       "moneyAmount": null,
       "nkd": 18.5,
+      "facevalue": 1000.0,
+      "fee": 0.0,
+      "currency": "RUB",
       "perOne": true,
       "date": "2024-02-10"
     },
     {
-      "operation": "CALCULATION",
-      "ticker": "OFZ26238",
-      "shareAlias": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX"}],
+      "operation": "COUPON",
+      "shareAliases": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX", "preferredType": "BOND"}],
       "price": null,
       "quantity": 10,
+      "sum": null,
       "moneyAmount": 123.0,
       "nkd": 12.3,
+      "facevalue": null,
+      "fee": 0.0,
+      "currency": "RUB",
       "perOne": true,
       "date": "2024-04-15"
+    },
+    {
+      "operation": "CALCULATION",
+      "shareAliases": [{"ticker": "OFZ26224", "isin": "RU000A0ZYAQ7", "exchange": "MOEX", "preferredType": "BOND"}],
+      "price": null,
+      "quantity": 5,
+      "sum": null,
+      "moneyAmount": 92.5,
+      "nkd": 18.5,
+      "facevalue": null,
+      "fee": 0.0,
+      "currency": "RUB",
+      "perOne": true,
+      "date": "2024-05-10"
     }
   ]
 }
