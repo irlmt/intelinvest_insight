@@ -1,0 +1,52 @@
+{
+  "reportValid": true,
+  "generalError": null,
+  "_comment": "Три транзакции с одинаковым operation=CALCULATION но разным смыслом. Демонстрация для аналитического вопроса 1.",
+  "transactions": [
+    {
+      "_case": "COUPON: nkd > 0, preferredType=BOND → классификатор вернёт COUPON",
+      "operation": "CALCULATION",
+      "shareAliases": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX", "preferredType": "BOND"}],
+      "price": null,
+      "quantity": 10,
+      "sum": null,
+      "moneyAmount": 123.0,
+      "nkd": 12.3,
+      "facevalue": 1000.0,
+      "fee": 0.0,
+      "currency": "RUB",
+      "perOne": true,
+      "date": "2024-04-15"
+    },
+    {
+      "_case": "DIVIDEND: nkd=null, preferredType=STOCK → классификатор вернёт DIVIDEND",
+      "operation": "CALCULATION",
+      "shareAliases": [{"ticker": "SBER", "isin": "RU0009029540", "exchange": "MOEX", "preferredType": "STOCK"}],
+      "price": null,
+      "quantity": 100,
+      "sum": null,
+      "moneyAmount": 625.0,
+      "nkd": null,
+      "facevalue": null,
+      "fee": 0.0,
+      "currency": "RUB",
+      "perOne": false,
+      "date": "2024-05-10"
+    },
+    {
+      "_case": "REPAYMENT: moneyAmount = facevalue × quantity = 1000 × 20 = 20000 → классификатор вернёт REPAYMENT",
+      "operation": "CALCULATION",
+      "shareAliases": [{"ticker": "OFZ26224", "isin": "RU000A0ZYAQ7", "exchange": "MOEX", "preferredType": "BOND"}],
+      "price": null,
+      "quantity": 20,
+      "sum": null,
+      "moneyAmount": 20000.0,
+      "nkd": null,
+      "facevalue": 1000.0,
+      "fee": 0.0,
+      "currency": "RUB",
+      "perOne": true,
+      "date": "2024-06-01"
+    }
+  ]
+}

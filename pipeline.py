@@ -1,12 +1,13 @@
 import json
+import time
 from calculator import calculate_metrics
 from llm import build_prompt, call_llm
+
 
 def run_pipeline(json_path, save_output=True):
     with open(json_path, encoding="utf-8") as f:
         data = json.load(f)
 
-    # portfolioName убран из контракта, используем имя файла как fallback
     name = json_path.split("/")[-1].replace(".json", "")
     transactions = data.get("transactions", [])
 
@@ -15,12 +16,9 @@ def run_pipeline(json_path, save_output=True):
         return None
 
     metrics = calculate_metrics(transactions)
-    prompt = build_prompt(metrics)
-    insight = call_llm(prompt)
+    insight = call_llm(build_prompt(metrics))
 
-    print(f"\n{'='*50}\nПортфель: {name}")
-    # print(json.dumps(metrics, ensure_ascii=False, indent=2))
-    print(f"\nИнсайт:\n{insight}")
+    print(f"\n{'='*50}\nПортфель: {name}\n\nИнсайт:\n{insight}")
 
     if save_output:
         out = json_path.replace(".json", "_out.txt")
@@ -31,12 +29,19 @@ def run_pipeline(json_path, save_output=True):
             f.write(f"\n\nИНСАЙТ LLM:\n{insight}")
 
     return insight
-import time
+
 
 def run_all():
-    for path in ["examples/conservative.json", "examples/aggressive.json", "examples/mixed.json", "examples/extended.json" ]:
+    paths = [
+        "examples/conservative.json",
+        "examples/aggressive.json",
+        "examples/mixed.json",
+        "examples/extended.json",
+    ]
+    for path in paths:
         run_pipeline(path)
         time.sleep(10)
+
 
 if __name__ == "__main__":
     run_all()

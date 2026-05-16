@@ -5,58 +5,37 @@
     {
       "operation": "BUY",
       "shareAliases": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX", "preferredType": "BOND"}],
-      "price": 680.5,
-      "quantity": 10,
-      "sum": 6805.0,
-      "moneyAmount": null,
-      "nkd": 12.3,
-      "facevalue": 1000.0,
-      "fee": 0.0,
-      "currency": "RUB",
-      "perOne": true,
-      "date": "2024-01-15"
+      "price": 680.5, "quantity": 10, "sum": 6805.0,
+      "moneyAmount": null, "nkd": 12.3, "facevalue": 1000.0,
+      "fee": 13.0, "currency": "RUB", "perOne": true, "date": "2024-01-15"
     },
     {
       "operation": "BUY",
       "shareAliases": [{"ticker": "OFZ26224", "isin": "RU000A0ZYAQ7", "exchange": "MOEX", "preferredType": "BOND"}],
-      "price": 720.0,
-      "quantity": 5,
-      "sum": 3600.0,
-      "moneyAmount": null,
-      "nkd": 18.5,
-      "facevalue": 1000.0,
-      "fee": 0.0,
-      "currency": "RUB",
-      "perOne": true,
-      "date": "2024-02-10"
+      "price": 720.0, "quantity": 5, "sum": 3600.0,
+      "moneyAmount": null, "nkd": 18.5, "facevalue": 1000.0,
+      "fee": 7.0, "currency": "RUB", "perOne": true, "date": "2024-02-10"
     },
     {
       "operation": "COUPON",
       "shareAliases": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX", "preferredType": "BOND"}],
-      "price": null,
-      "quantity": 10,
-      "sum": null,
-      "moneyAmount": 123.0,
-      "nkd": 12.3,
-      "facevalue": null,
-      "fee": 0.0,
-      "currency": "RUB",
-      "perOne": true,
-      "date": "2024-04-15"
+      "price": null, "quantity": 10, "sum": null,
+      "moneyAmount": 350.0, "nkd": 35.0, "facevalue": null,
+      "fee": 0.0, "currency": "RUB", "perOne": true, "date": "2024-04-15"
+    },
+    {
+      "operation": "COUPON",
+      "shareAliases": [{"ticker": "OFZ26224", "isin": "RU000A0ZYAQ7", "exchange": "MOEX", "preferredType": "BOND"}],
+      "price": null, "quantity": 5, "sum": null,
+      "moneyAmount": 185.0, "nkd": 37.0, "facevalue": null,
+      "fee": 0.0, "currency": "RUB", "perOne": true, "date": "2024-05-10"
     },
     {
       "operation": "CALCULATION",
-      "shareAliases": [{"ticker": "OFZ26224", "isin": "RU000A0ZYAQ7", "exchange": "MOEX", "preferredType": "BOND"}],
-      "price": null,
-      "quantity": 5,
-      "sum": null,
-      "moneyAmount": 92.5,
-      "nkd": 18.5,
-      "facevalue": null,
-      "fee": 0.0,
-      "currency": "RUB",
-      "perOne": true,
-      "date": "2024-05-10"
+      "shareAliases": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX", "preferredType": "BOND"}],
+      "price": null, "quantity": 10, "sum": null,
+      "moneyAmount": 350.0, "nkd": 35.0, "facevalue": null,
+      "fee": 0.0, "currency": "RUB", "perOne": true, "date": "2024-10-15"
     }
   ]
 }

@@ -2,9 +2,11 @@ def get_ticker(trade):
     aliases = trade.get("shareAliases", [])
     return (aliases[0].get("ticker") or aliases[0].get("isin") or "UNKNOWN") if aliases else "UNKNOWN"
 
+
 def get_asset_type(trade):
     aliases = trade.get("shareAliases", [])
     return aliases[0].get("preferredType", "") if aliases else ""
+
 
 def classify_calculation(trade):
     nkd = trade.get("nkd")
@@ -20,40 +22,38 @@ def classify_calculation(trade):
         return "COUPON"
     return "DIVIDEND"
 
+
 def calc_coupon_income(trade):
-    """Считает купонный доход: moneyAmount приоритетен, nkd*qty как fallback."""
     money = float(trade.get("moneyAmount") or 0)
     if money > 0:
         return money
     nkd = trade.get("nkd")
     if nkd is not None:
         qty = float(trade.get("quantity") or 0)
-        per_one = trade.get("perOne", True)
-        return float(nkd) * qty if per_one else float(nkd)
+        return float(nkd) * qty if trade.get("perOne", True) else float(nkd)
     return 0.0
 
+
 def calc_nkd_paid(trade):
-    """НКД, уплаченный при покупке облигации — реальный расход."""
     nkd = trade.get("nkd")
     if nkd is None:
         return 0.0
     qty = float(trade.get("quantity") or 0)
-    per_one = trade.get("perOne", True)
-    return float(nkd) * qty if per_one else float(nkd)
+    return float(nkd) * qty if trade.get("perOne", True) else float(nkd)
+
 
 def calculate_metrics(transactions):
     buy = sell = income = repayment = fees = nkd_paid_total = 0.0
-    # positions хранит количество бумаг и среднюю цену покупки
-    positions = {}  # ticker -> {"qty": float, "avg_price": float}
+    positions = {}
     op_counts = {}
 
     for t in transactions:
-        op = t.get("operation", "UNKNOWN")
+        op    = t.get("operation", "UNKNOWN")
         ticker = get_ticker(t)
-        price = float(t.get("price") or 0)
-        qty = float(t.get("quantity") or 0)
-        money = float(t.get("moneyAmount") or 0)
-        fee = float(t.get("fee") or 0)
+        price  = float(t.get("price") or 0)
+        qty    = float(t.get("quantity") or 0)
+        money  = float(t.get("moneyAmount") or 0)
+        fee    = float(t.get("fee") or 0)
 
         op_counts[op] = op_counts.get(op, 0) + 1
         fees += fee
@@ -65,14 +65,12 @@ def calculate_metrics(transactions):
             nkd_paid_total += nkd_paid
             pos = positions.get(ticker, {"qty": 0.0, "avg_price": 0.0})
             total_qty = pos["qty"] + qty
-            if total_qty > 0:
-                pos["avg_price"] = (pos["qty"] * pos["avg_price"] + price * qty) / total_qty
+            pos["avg_price"] = (pos["qty"] * pos["avg_price"] + price * qty) / total_qty if total_qty > 0 else 0
             pos["qty"] = total_qty
             positions[ticker] = pos
 
         elif op == "SELL":
-            amt = price * qty
-            sell += amt
+            sell += price * qty
             pos = positions.get(ticker, {"qty": 0.0, "avg_price": 0.0})
             pos["qty"] = max(0.0, pos["qty"] - qty)
             positions[ticker] = pos
@@ -83,11 +81,7 @@ def calculate_metrics(transactions):
         elif op == "DIVIDEND":
             income += money
 
-        elif op == "AMORTIZATION":
-            # частичный возврат номинала — не доход, а возврат капитала
-            repayment += money
-
-        elif op == "REPAYMENT":
+        elif op in ("AMORTIZATION", "REPAYMENT"):
             repayment += money
 
         elif op == "CALCULATION":
@@ -103,32 +97,31 @@ def calculate_metrics(transactions):
             income += money
 
     open_pos = {k: v for k, v in positions.items() if v["qty"] > 0}
-    # стоимость открытых позиций по средней цене покупки
     open_pos_value = {k: v["qty"] * v["avg_price"] for k, v in open_pos.items()}
     top3 = sorted(open_pos_value.items(), key=lambda x: x[1], reverse=True)[:3]
     portfolio_size = sum(open_pos_value.values()) or 1.0
 
-    has_bonds = any(get_asset_type(t) == "BOND" for t in transactions)
+    has_bonds  = any(get_asset_type(t) == "BOND"  for t in transactions)
     has_stocks = any(get_asset_type(t) == "STOCK" for t in transactions)
     profile = (
-        "conservative" if (has_bonds and not has_stocks)
-        else "aggressive" if (has_stocks and not has_bonds)
-        else "mixed"
+        "conservative" if (has_bonds and not has_stocks) else
+        "aggressive"   if (has_stocks and not has_bonds) else
+        "mixed"
     )
 
     unrealized = sum(v["qty"] * v["avg_price"] for v in positions.values() if v["qty"] > 0)
     pnl = sell - buy + income + repayment - fees + unrealized
 
     return {
-        "pnl": round(pnl, 2),
-        "buy_total": round(buy, 2),
-        "sell_total": round(sell, 2),
-        "income_total": round(income, 2),
-        "repayment_total": round(repayment, 2),
-        "nkd_paid_total": round(nkd_paid_total, 2),
-        "fee_total": round(fees, 2),
-        "top3_positions": top3,
+        "pnl":              round(pnl, 2),
+        "buy_total":        round(buy, 2),
+        "sell_total":       round(sell, 2),
+        "income_total":     round(income, 2),
+        "repayment_total":  round(repayment, 2),
+        "nkd_paid_total":   round(nkd_paid_total, 2),
+        "fee_total":        round(fees, 2),
+        "top3_positions":   top3,
         "operation_counts": op_counts,
-        "turnover_ratio": round((buy + sell) / portfolio_size, 2),
+        "turnover_ratio":   round((buy + sell) / portfolio_size, 2),
         "portfolio_profile": profile,
     }
