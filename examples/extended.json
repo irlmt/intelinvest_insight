@@ -1,0 +1,104 @@
+{
+  "reportValid": true,
+  "generalError": null,
+  "transactions": [
+    {
+      "operation": "BUY",
+      "shareAliases": [{"ticker": "SBER", "isin": "RU0009029540", "exchange": "MOEX", "preferredType": "STOCK"}],
+      "price": 240.0, "quantity": 200, "sum": 48000.0,
+      "moneyAmount": null, "nkd": null, "facevalue": null,
+      "fee": 96.0, "currency": "RUB", "perOne": true, "date": "2023-06-01"
+    },
+    {
+      "operation": "BUY",
+      "shareAliases": [{"ticker": "LKOH", "isin": "RU0009024216", "exchange": "MOEX", "preferredType": "STOCK"}],
+      "price": 6500.0, "quantity": 5, "sum": 32500.0,
+      "moneyAmount": null, "nkd": null, "facevalue": null,
+      "fee": 65.0, "currency": "RUB", "perOne": true, "date": "2023-06-15"
+    },
+    {
+      "operation": "BUY",
+      "shareAliases": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX", "preferredType": "BOND"}],
+      "price": 700.0, "quantity": 20, "sum": 14000.0,
+      "moneyAmount": null, "nkd": 15.0, "facevalue": 1000.0,
+      "fee": 14.0, "currency": "RUB", "perOne": true, "date": "2023-07-01"
+    },
+    {
+      "operation": "SELL",
+      "shareAliases": [{"ticker": "SBER", "isin": "RU0009029540", "exchange": "MOEX", "preferredType": "STOCK"}],
+      "price": 280.0, "quantity": 100, "sum": 28000.0,
+      "moneyAmount": null, "nkd": null, "facevalue": null,
+      "fee": 56.0, "currency": "RUB", "perOne": true, "date": "2023-09-10"
+    },
+    {
+      "operation": "DIVIDEND",
+      "shareAliases": [{"ticker": "SBER", "isin": "RU0009029540", "exchange": "MOEX", "preferredType": "STOCK"}],
+      "price": null, "quantity": 200, "sum": null,
+      "moneyAmount": 1200.0, "nkd": null, "facevalue": null,
+      "fee": 0.0, "currency": "RUB", "perOne": false, "date": "2023-10-01"
+    },
+    {
+      "operation": "COUPON",
+      "shareAliases": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX", "preferredType": "BOND"}],
+      "price": null, "quantity": 20, "sum": null,
+      "moneyAmount": 300.0, "nkd": 15.0, "facevalue": null,
+      "fee": 0.0, "currency": "RUB", "perOne": true, "date": "2023-10-15"
+    },
+    {
+      "operation": "BUY",
+      "shareAliases": [{"ticker": "YNDX", "isin": "RU0009033620", "exchange": "MOEX", "preferredType": "STOCK"}],
+      "price": 2800.0, "quantity": 10, "sum": 28000.0,
+      "moneyAmount": null, "nkd": null, "facevalue": null,
+      "fee": 56.0, "currency": "RUB", "perOne": true, "date": "2023-11-01"
+    },
+    {
+      "operation": "SELL",
+      "shareAliases": [{"ticker": "LKOH", "isin": "RU0009024216", "exchange": "MOEX", "preferredType": "STOCK"}],
+      "price": 7200.0, "quantity": 5, "sum": 36000.0,
+      "moneyAmount": null, "nkd": null, "facevalue": null,
+      "fee": 72.0, "currency": "RUB", "perOne": true, "date": "2023-11-20"
+    },
+    {
+      "operation": "SELL",
+      "shareAliases": [{"ticker": "SBER", "isin": "RU0009029540", "exchange": "MOEX", "preferredType": "STOCK"}],
+      "price": 260.0, "quantity": 100, "sum": 26000.0,
+      "moneyAmount": null, "nkd": null, "facevalue": null,
+      "fee": 52.0, "currency": "RUB", "perOne": true, "date": "2023-12-01"
+    },
+    {
+      "operation": "CALCULATION",
+      "shareAliases": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX", "preferredType": "BOND"}],
+      "price": null, "quantity": 20, "sum": null,
+      "moneyAmount": 300.0, "nkd": 15.0, "facevalue": null,
+      "fee": 0.0, "currency": "RUB", "perOne": true, "date": "2024-01-15"
+    },
+    {
+      "operation": "DIVIDEND",
+      "shareAliases": [{"ticker": "LKOH", "isin": "RU0009024216", "exchange": "MOEX", "preferredType": "STOCK"}],
+      "price": null, "quantity": 5, "sum": null,
+      "moneyAmount": 3500.0, "nkd": null, "facevalue": null,
+      "fee": 0.0, "currency": "RUB", "perOne": false, "date": "2024-02-01"
+    },
+    {
+      "operation": "REPAYMENT",
+      "shareAliases": [{"ticker": "OFZ26238", "isin": "RU000A1038V6", "exchange": "MOEX", "preferredType": "BOND"}],
+      "price": null, "quantity": 20, "sum": null,
+      "moneyAmount": 20000.0, "nkd": null, "facevalue": 1000.0,
+      "fee": 0.0, "currency": "RUB", "perOne": true, "date": "2024-03-01"
+    },
+    {
+      "operation": "BUY",
+      "shareAliases": [{"ticker": "GMKN", "isin": "RU0007288411", "exchange": "MOEX", "preferredType": "STOCK"}],
+      "price": 15000.0, "quantity": 3, "sum": 45000.0,
+      "moneyAmount": null, "nkd": null, "facevalue": null,
+      "fee": 90.0, "currency": "RUB", "perOne": true, "date": "2024-03-15"
+    },
+    {
+      "operation": "CALCULATION",
+      "shareAliases": [{"ticker": "YNDX", "isin": "RU0009033620", "exchange": "MOEX", "preferredType": "STOCK"}],
+      "price": null, "quantity": 10, "sum": null,
+      "moneyAmount": 500.0, "nkd": null, "facevalue": null,
+      "fee": 0.0, "currency": "RUB", "perOne": false, "date": "2024-04-01"
+    }
+  ]
+}

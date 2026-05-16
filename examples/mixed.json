@@ -1,5 +1,4 @@
 {
-  "portfolioName": "Смешанный портфель",
   "reportValid": true,
   "generalError": null,
   "transactions": [
@@ -14,7 +13,6 @@
       "facevalue": null,
       "fee": 27.0,
       "currency": "RUB",
-      "perOne": true,
       "date": "2024-01-05"
     },
     {
@@ -42,7 +40,6 @@
       "facevalue": null,
       "fee": 11.8,
       "currency": "RUB",
-      "perOne": true,
       "date": "2024-03-10"
     },
     {

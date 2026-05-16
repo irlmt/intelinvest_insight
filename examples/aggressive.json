@@ -1,5 +1,4 @@
 {
-  "portfolioName": "Агрессивный портфель",
   "reportValid": true,
   "generalError": null,
   "transactions": [
@@ -14,7 +13,6 @@
       "facevalue": null,
       "fee": 56.0,
       "currency": "RUB",
-      "perOne": true,
       "date": "2024-01-10"
     },
     {
@@ -28,7 +26,6 @@
       "facevalue": null,
       "fee": 62.0,
       "currency": "RUB",
-      "perOne": true,
       "date": "2024-02-20"
     },
     {
@@ -42,7 +39,6 @@
       "facevalue": null,
       "fee": 142.0,
       "currency": "RUB",
-      "perOne": true,
       "date": "2024-02-25"
     },
     {
@@ -56,7 +52,6 @@
       "facevalue": null,
       "fee": 136.0,
       "currency": "RUB",
-      "perOne": true,
       "date": "2024-03-15"
     },
     {
@@ -70,7 +65,6 @@
       "facevalue": null,
       "fee": 128.0,
       "currency": "RUB",
-      "perOne": true,
       "date": "2024-03-20"
     },
     {
