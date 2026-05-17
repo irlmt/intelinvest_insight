@@ -1,7 +1,7 @@
 import json
 import time
 from calculator import calculate_metrics
-from llm import build_prompt, call_llm
+from llm import build_prompt, call_llm, _check_conservative_violation
 
 
 def run_pipeline(json_path, save_output=True):
@@ -16,7 +16,16 @@ def run_pipeline(json_path, save_output=True):
         return None
 
     metrics = calculate_metrics(transactions)
-    insight = call_llm(build_prompt(metrics))
+    prompt = build_prompt(metrics)
+    insight = call_llm(prompt)
+
+    # Включаем наш Guardrail (валидатор)
+    profile = metrics["portfolio_profile"]
+    retries = 0
+    while _check_conservative_violation(insight, profile) and retries < 2:
+        print(f"[{name}] Валидатор отклонил ответ (найдены запрещенные слова). Перегенерация...")
+        insight = call_llm(prompt) # Пробуем еще раз
+        retries += 1
 
     print(f"\n{'='*50}\nПортфель: {name}\n\nИнсайт:\n{insight}")
 
