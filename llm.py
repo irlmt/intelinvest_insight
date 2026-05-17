@@ -33,11 +33,12 @@ def _clean(text):
 def _check_conservative_violation(insight, profile):
     if profile != "conservative":
         return False
-    return any(w in insight.lower() for w in ["акци", "переход", "диверсификац"])
-
+    forbidden = ["купить акци", "перейти в акци", "рассмотреть акци", 
+                 "добавить акци", "вложить в акци", "диверсификац в акци"]
+    return any(w in insight.lower() for w in forbidden)
 
 def build_prompt(metrics):
-    with open("prompts/v2.txt", encoding="utf-8") as f:
+    with open("prompts/v3.txt", encoding="utf-8") as f:
         template = f.read()
     top3 = ", ".join(f"{t[0]}: {t[1]:,.0f}₽" for t in metrics["top3_positions"]) or "нет открытых позиций"
     ops  = ", ".join(f"{k}: {v}" for k, v in metrics["operation_counts"].items())
@@ -51,7 +52,6 @@ def build_prompt(metrics):
         top3=top3,
         op_counts=ops,
     )
-
 
 def call_llm(prompt):
     try:
